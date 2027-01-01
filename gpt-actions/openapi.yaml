@@ -1,13 +1,35 @@
 openapi: 3.1.0
 info:
-  title: Micro-API Lab tools (web page to Markdown, PDF to text, email validation)
+  title: Micro-API Lab tools (US product recalls, web page to Markdown, PDF to text, email validation)
   description: >-
     Pay-per-use tools for custom GPTs. Each operation runs an Apify actor by dealerstealer and returns
     the results in the same request. Authentication - API Key, Auth type Bearer, value = your Apify API token.
-  version: 0.1.0
+  version: 0.2.0
 servers:
   - url: https://api.apify.com
 paths:
+  /v2/acts/dealerstealer~product-recalls-search-cpsc-fda-food-drugs-devices/run-sync-get-dataset-items:
+    post:
+      operationId: searchProductRecalls
+      summary: Search US recalls of consumer products (CPSC), food, drugs and medical devices (FDA).
+      description: Give at least one of queries, upcs, models. An empty list does not prove that a product is safe.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                queries: {type: array, items: {type: string}, description: Product names or brands.}
+                upcs: {type: array, items: {type: string}, description: "Barcodes, 6 to 14 digits."}
+                models: {type: array, items: {type: string}, description: Model or lot numbers.}
+                maxResults: {type: integer, default: 10, maximum: 50, description: Most recalls to return and pay for.}
+      responses:
+        "201":
+          description: One item per recall
+          content:
+            application/json:
+              schema: {type: array, items: {type: object, additionalProperties: true}}
   /v2/acts/dealerstealer~html-to-markdown/run-sync-get-dataset-items:
     post:
       operationId: webPageToMarkdown

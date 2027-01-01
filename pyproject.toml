@@ -4,16 +4,15 @@ build-backend = "hatchling.build"
 
 [project]
 name = "microlab-tools"
-version = "0.1.0"
-description = "Web page to Markdown, PDF to text and email validation tools for AI agents (LangChain, LlamaIndex, CrewAI), pay-per-use via Apify"
+version = "0.4.0"
+description = "Tools for AI agents: US product and vehicle recalls, VIN decoding, competitor Google ads, web page to Markdown, PDF to text, email validation. LangChain, LlamaIndex, CrewAI, Google ADK, OpenAI Agents SDK, Pydantic AI, Agno, smolagents"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.9"
 authors = [{ name = "Micro-API Lab (dealerstealer)" }]
-keywords = ["langchain", "llamaindex", "crewai", "ai-agents", "tools", "rag", "pdf-to-text", "html-to-markdown", "email-validation", "apify"]
+keywords = ["langchain", "llamaindex", "crewai", "ai-agents", "tools", "rag", "pdf-to-text", "html-to-markdown", "email-validation", "vin-decoder", "product-recalls", "cpsc", "fda", "nhtsa", "agno", "google-ads-transparency", "competitor-analysis", "google-adk", "openai-agents", "pydantic-ai", "smolagents", "apify"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = []
@@ -22,8 +21,15 @@ dependencies = []
 langchain = ["langchain-core>=0.2", "pydantic>=2"]
 llama-index = ["llama-index-core>=0.10"]
 crewai = ["crewai>=0.80"]
+google-adk = ["google-adk>=1.20"]
+openai-agents = ["openai-agents>=0.20"]
+pydantic-ai = ["pydantic-ai-slim>=1.0"]
+agno = ["agno>=2.0"]
+smolagents = ["smolagents>=1.22"]
 
 [project.urls]
+Repository = "https://github.com/dealerstealer/microlab-tools"
+Changelog = "https://github.com/dealerstealer/microlab-tools/blob/main/CHANGELOG.md"
 Apify = "https://apify.com/dealerstealer"
 
 [tool.hatch.build.targets.wheel]

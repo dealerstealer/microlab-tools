@@ -9,13 +9,17 @@ from typing import List, Optional
 
 from llama_index.core.tools import FunctionTool
 
+from ._functions import build_functions
 from ._specs import SPECS
 from .client import MicroLabClient
 
 
 def get_tools(client: Optional[MicroLabClient] = None) -> List[FunctionTool]:
     c = client or MicroLabClient()
+    fns = {name: getattr(c, name) for name in SPECS}
+    for name in ("search_product_recalls", "list_vehicle_recalls", "decode_vin", "competitor_google_ads"):  # trimmed output: the raw rows are long
+        fns[name] = build_functions(c)[name]
     return [
-        FunctionTool.from_defaults(fn=getattr(c, name), name=name, description=spec["description"])
+        FunctionTool.from_defaults(fn=fns[name], name=name, description=spec["description"])
         for name, spec in SPECS.items()
     ]
